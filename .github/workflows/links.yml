@@ -1,0 +1,18 @@
+name: links
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "0 3 * * 1"
+  workflow_dispatch:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: lycheeverse/lychee-action@v2
+        with:
+          args: --no-progress --accept 200,206,403,429,999 --exclude "x.com" --exclude "twitter.com" README.md CONTRIBUTING.md
+          fail: true
